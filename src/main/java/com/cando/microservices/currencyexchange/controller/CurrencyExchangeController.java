@@ -26,6 +26,7 @@ public class CurrencyExchangeController {
 	public CurrencyExchange retrieveExchangeValue(
 			@PathVariable String from,
 			@PathVariable String to) {
+		//2026-02-21T20:55:48.979+05:30[0;39m [32m INFO [currency-exchange,70fb4a77029b475823866a35d835b669,f957991d27d6efc4] [0;39m [35m43728[0;39m [2m--- [currency-exchange] [nio-8000-exec-6] [70fb4a77029b475823866a35d835b669-f957991d27d6efc4] [0;39m[36mc.c.m.c.c.CurrencyExchangeController    [0;39m [2m:[0;39m retrieveExchangeValue method called with USD to INR 
 		logger.info("retrieveExchangeValue method called with {} to {} ", from, to);
 		CurrencyExchange currencyExchange = currencyExchangeService.getCurrencyExchangeByFromAndTo(from, to);
 		currencyExchange.setEnvironment(environment.getProperty("local.server.port"));
